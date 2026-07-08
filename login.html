@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>登录 | 邪恶小伍 XIAOWU</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #1A0B2E;
+      --bg-card: #2D1B4E;
+      --purple-deep: #4C1D95;
+      --purple-main: #7C3AED;
+      --purple-light: #A78BFA;
+      --purple-glow: rgba(124, 58, 237, 0.4);
+      --pink-main: #EC4899;
+      --pink-light: #F472B6;
+      --yellow-accent: #FCD34D;
+      --green-accent: #10B981;
+      --red-accent: #EF4444;
+      --text-primary: #F8F5FF;
+      --text-secondary: #C4B5E0;
+      --text-muted: #8B7BA8;
+      --border-color: rgba(167, 139, 250, 0.2);
+      --gradient-card: linear-gradient(145deg, #2D1B4E, #1F1035);
+      --gradient-btn: linear-gradient(135deg, #7C3AED, #EC4899);
+      --shadow-glow: 0 0 40px rgba(124, 58, 237, 0.4);
+      --radius-sm: 12px;
+      --radius-md: 20px;
+      --radius-lg: 28px;
+    }
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Fredoka', -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif;
+      background: var(--bg-dark); color: var(--text-primary);
+      min-height: 100vh; display: flex; align-items: center; justify-content: center;
+      overflow: hidden; position: relative;
+    }
+    .bg-orb { position: fixed; border-radius: 50%; filter: blur(80px); opacity: 0.3; pointer-events: none; }
+    .bg-orb-1 { width: 400px; height: 400px; background: var(--purple-main); top: -100px; left: -100px; }
+    .bg-orb-2 { width: 300px; height: 300px; background: var(--pink-main); bottom: -50px; right: -50px; }
+    .bg-orb-3 { width: 200px; height: 200px; background: var(--purple-light); top: 50%; left: 50%; transform: translate(-50%, -50%); }
+    .login-wrapper { position: relative; z-index: 10; width: 100%; max-width: 440px; padding: 24px; }
+    .login-card {
+      padding: 48px 40px; border-radius: var(--radius-lg);
+      background: var(--gradient-card); border: 2px solid var(--border-color);
+      box-shadow: var(--shadow-glow);
+    }
+    .login-brand { text-align: center; margin-bottom: 36px; }
+    .login-brand-emoji { font-size: 64px; display: block; margin-bottom: 16px; filter: drop-shadow(0 0 20px var(--purple-glow)); }
+    .login-brand-name {
+      font-family: 'Fredoka', sans-serif; font-size: 32px; font-weight: 700;
+      background: linear-gradient(135deg, var(--purple-light), var(--pink-light));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+    .login-brand-sub { font-size: 14px; color: var(--text-muted); margin-top: 8px; }
+    .login-tabs { display: flex; gap: 0; margin-bottom: 32px; border-radius: 50px; overflow: hidden; border: 2px solid var(--border-color); }
+    .login-tab {
+      flex: 1; padding: 12px; text-align: center; font-size: 15px; font-weight: 600;
+      cursor: pointer; transition: all 0.3s ease; background: transparent;
+      border: none; color: var(--text-muted); font-family: 'Fredoka', sans-serif;
+    }
+    .login-tab.active { background: var(--gradient-btn); color: white; }
+    .login-form { display: flex; flex-direction: column; gap: 20px; }
+    .form-group { display: flex; flex-direction: column; gap: 8px; }
+    .form-label { font-size: 14px; font-weight: 500; color: var(--text-secondary); }
+    .form-input {
+      padding: 14px 18px; border-radius: var(--radius-sm);
+      border: 2px solid var(--border-color); background: rgba(26, 11, 46, 0.6);
+      color: var(--text-primary); font-family: 'Fredoka', sans-serif; font-size: 15px;
+      outline: none; transition: all 0.3s ease;
+    }
+    .form-input::placeholder { color: var(--text-muted); }
+    .form-input:focus { border-color: var(--purple-main); background: rgba(26, 11, 46, 0.9); }
+    .form-row { display: flex; align-items: center; justify-content: space-between; }
+    .form-checkbox { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text-muted); cursor: pointer; }
+    .form-checkbox input { accent-color: var(--purple-main); }
+    .form-link { font-size: 13px; color: var(--purple-light); cursor: pointer; transition: color 0.3s; }
+    .form-link:hover { color: var(--pink-light); }
+    .submit-btn {
+      width: 100%; padding: 16px; border-radius: 50px; border: none;
+      background: var(--gradient-btn); color: white;
+      font-family: 'Fredoka', sans-serif; font-size: 17px; font-weight: 600;
+      cursor: pointer; transition: all 0.3s ease;
+      box-shadow: 0 6px 24px rgba(124, 58, 237, 0.5); margin-top: 8px;
+    }
+    .submit-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 36px rgba(124, 58, 237, 0.7); }
+    .login-divider {
+      display: flex; align-items: center; gap: 16px; margin: 28px 0;
+      font-size: 13px; color: var(--text-muted);
+    }
+    .login-divider::before, .login-divider::after { content: ''; flex: 1; height: 1px; background: var(--border-color); }
+    .social-btns { display: flex; gap: 16px; justify-content: center; }
+    .social-btn {
+      width: 52px; height: 52px; border-radius: 50%;
+      background: rgba(124, 58, 237, 0.15); border: 2px solid var(--border-color);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 24px; cursor: pointer; transition: all 0.3s ease;
+    }
+    .social-btn:hover { background: rgba(124, 58, 237, 0.3); border-color: var(--purple-main); transform: scale(1.1); }
+    .back-link { text-align: center; margin-top: 24px; font-size: 14px; color: var(--text-muted); }
+    .back-link a { color: var(--purple-light); cursor: pointer; }
+    .back-link a:hover { color: var(--pink-light); }
+    .toast {
+      position: fixed; bottom: 40px; left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      padding: 14px 28px; border-radius: 50px;
+      background: var(--bg-card); border: 2px solid var(--purple-main);
+      color: var(--text-primary); font-family: 'Fredoka', sans-serif;
+      font-size: 15px; font-weight: 500; box-shadow: var(--shadow-glow);
+      z-index: 9999; opacity: 0; transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .password-wrapper { position: relative; }
+    .password-toggle {
+      position: absolute; right: 14px; top: 50%; transform: translateY(-50%);
+      cursor: pointer; font-size: 18px; opacity: 0.6; transition: opacity 0.3s;
+    }
+    .password-toggle:hover { opacity: 1; }
+    @media (max-width: 480px) {
+      .login-card { padding: 36px 24px; }
+      .login-brand-emoji { font-size: 48px; }
+      .login-brand-name { font-size: 26px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-orb bg-orb-1"></div>
+  <div class="bg-orb bg-orb-2"></div>
+  <div class="bg-orb bg-orb-3"></div>
+
+  <div class="login-wrapper">
+    <div class="login-card">
+      <div class="login-brand">
+        <span class="login-brand-emoji">👾</span>
+        <div class="login-brand-name">邪恶小伍</div>
+        <div class="login-brand-sub">欢迎来到小伍的世界</div>
+      </div>
+
+      <div class="login-tabs">
+        <button class="login-tab active" onclick="switchTab('login')">登录</button>
+        <button class="login-tab" onclick="switchTab('register')">注册</button>
+      </div>
+
+      <div class="login-form" id="loginForm">
+        <div class="form-group">
+          <label class="form-label">手机号 / 邮箱</label>
+          <input type="text" class="form-input" placeholder="请输入手机号或邮箱" id="loginAccount">
+        </div>
+        <div class="form-group">
+          <label class="form-label">密码</label>
+          <div class="password-wrapper">
+            <input type="password" class="form-input" placeholder="请输入密码" id="loginPassword">
+            <span class="password-toggle" onclick="togglePassword('loginPassword', this)">👁️</span>
+          </div>
+        </div>
+        <div class="form-row">
+          <label class="form-checkbox"><input type="checkbox" checked> 记住我</label>
+          <span class="form-link" onclick="showToast('📧 重置密码链接已发送')">忘记密码？</span>
+        </div>
+        <button class="submit-btn" onclick="handleLogin()">登 录</button>
+      </div>
+
+      <div class="login-form" id="registerForm" style="display:none;">
+        <div class="form-group">
+          <label class="form-label">手机号</label>
+          <input type="tel" class="form-input" placeholder="请输入手机号" id="regPhone">
+        </div>
+        <div class="form-group">
+          <label class="form-label">验证码</label>
+          <div style="display:flex;gap:12px;">
+            <input type="text" class="form-input" placeholder="请输入验证码" style="flex:1;" id="regCode">
+            <button style="padding:14px 20px;border-radius:var(--radius-sm);border:2px solid var(--purple-main);background:rgba(124,58,237,0.15);color:var(--purple-light);font-family:'Fredoka',sans-serif;font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap;transition:all 0.3s;" onclick="sendCode(this)">获取验证码</button>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">设置密码</label>
+          <div class="password-wrapper">
+            <input type="password" class="form-input" placeholder="至少6位密码" id="regPassword">
+            <span class="password-toggle" onclick="togglePassword('regPassword', this)">👁️</span>
+          </div>
+        </div>
+        <label class="form-checkbox">
+          <input type="checkbox" id="agreeTerms"> 我已阅读并同意 <span class="form-link">《用户协议》</span> 和 <span class="form-link">《隐私政策》</span>
+        </label>
+        <button class="submit-btn" onclick="handleRegister()">注 册</button>
+      </div>
+
+      <div class="login-divider">其他登录方式</div>
+      <div class="social-btns">
+        <div class="social-btn" title="微信登录" onclick="showToast('💚 微信登录开发中')">💚</div>
+        <div class="social-btn" title="QQ登录" onclick="showToast('🐧 QQ登录开发中')">🐧</div>
+        <div class="social-btn" title="微博登录" onclick="showToast('📱 微博登录开发中')">📱</div>
+      </div>
+
+      <div class="back-link">
+        <a onclick="window.location.href='index.html'">← 返回首页</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    function switchTab(tab) {
+      document.querySelectorAll('.login-tab').forEach(t => t.classList.remove('active'));
+      if (tab === 'login') {
+        document.querySelectorAll('.login-tab')[0].classList.add('active');
+        document.getElementById('loginForm').style.display = 'flex';
+        document.getElementById('registerForm').style.display = 'none';
+      } else {
+        document.querySelectorAll('.login-tab')[1].classList.add('active');
+        document.getElementById('loginForm').style.display = 'none';
+        document.getElementById('registerForm').style.display = 'flex';
+      }
+    }
+
+    function togglePassword(inputId, el) {
+      const input = document.getElementById(inputId);
+      if (input.type === 'password') { input.type = 'text'; el.textContent = '🙈'; }
+      else { input.type = 'password'; el.textContent = '👁️'; }
+    }
+
+    function handleLogin() {
+      const account = document.getElementById('loginAccount').value;
+      const password = document.getElementById('loginPassword').value;
+      if (!account || !password) { showToast('⚠️ 请填写完整信息'); return; }
+      showToast('🎉 登录成功！欢迎回来');
+      setTimeout(() => { window.location.href = 'index.html'; }, 1500);
+    }
+
+    function handleRegister() {
+      const phone = document.getElementById('regPhone').value;
+      const code = document.getElementById('regCode').value;
+      const password = document.getElementById('regPassword').value;
+      const agree = document.getElementById('agreeTerms').checked;
+      if (!phone || !code || !password) { showToast('⚠️ 请填写完整信息'); return; }
+      if (!agree) { showToast('⚠️ 请先同意用户协议'); return; }
+      if (password.length < 6) { showToast('⚠️ 密码至少6位'); return; }
+      showToast('🎉 注册成功！');
+      setTimeout(() => { switchTab('login'); }, 1500);
+    }
+
+    function sendCode(btn) {
+      showToast('📱 验证码已发送');
+      let sec = 60;
+      btn.disabled = true;
+      btn.textContent = sec + 's';
+      btn.style.opacity = '0.5';
+      const timer = setInterval(() => {
+        sec--;
+        btn.textContent = sec + 's';
+        if (sec <= 0) {
+          clearInterval(timer);
+          btn.disabled = false;
+          btn.textContent = '获取验证码';
+          btn.style.opacity = '1';
+        }
+      }, 1000);
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg; t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2500);
+    }
+  </script>
+</body>
+</html>

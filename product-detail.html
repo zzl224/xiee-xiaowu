@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>暗黑骑士 #001 | 邪恶小伍 XIAOWU</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #1A0B2E;
+      --bg-card: #2D1B4E;
+      --bg-card-hover: #3D2560;
+      --purple-deep: #4C1D95;
+      --purple-main: #7C3AED;
+      --purple-light: #A78BFA;
+      --purple-glow: rgba(124, 58, 237, 0.4);
+      --pink-main: #EC4899;
+      --pink-light: #F472B6;
+      --yellow-accent: #FCD34D;
+      --cyan-accent: #22D3EE;
+      --text-primary: #F8F5FF;
+      --text-secondary: #C4B5E0;
+      --text-muted: #8B7BA8;
+      --border-color: rgba(167, 139, 250, 0.2);
+      --gradient-card: linear-gradient(145deg, #2D1B4E, #1F1035);
+      --gradient-btn: linear-gradient(135deg, #7C3AED, #EC4899);
+      --shadow-glow: 0 0 40px rgba(124, 58, 237, 0.4);
+      --shadow-card: 0 8px 32px rgba(0, 0, 0, 0.4);
+      --radius-sm: 12px;
+      --radius-md: 20px;
+      --radius-lg: 28px;
+      --radius-xl: 40px;
+    }
+
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Fredoka', -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif;
+      background: var(--bg-dark);
+      color: var(--text-primary);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    a { text-decoration: none; color: inherit; }
+    img { max-width: 100%; display: block; }
+
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: var(--bg-dark); }
+    ::-webkit-scrollbar-thumb { background: var(--purple-deep); border-radius: 4px; }
+
+    /* ========== Navigation ========== */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      padding: 0 48px;
+      height: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(26, 11, 46, 0.9);
+      backdrop-filter: blur(20px);
+      border-bottom: 2px solid var(--border-color);
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+    }
+
+    .nav-logo-emoji {
+      font-size: 36px;
+      filter: drop-shadow(0 0 10px var(--purple-glow));
+    }
+
+    .nav-logo-text {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 28px;
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--purple-light), var(--pink-light));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: all 0.3s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--purple-light);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .nav-icon-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(124, 58, 237, 0.15);
+      border: 2px solid var(--border-color);
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-size: 20px;
+      position: relative;
+    }
+
+    .nav-icon-btn:hover {
+      background: rgba(124, 58, 237, 0.3);
+      border-color: var(--purple-main);
+      transform: scale(1.1);
+    }
+
+    .cart-badge {
+      position: absolute;
+      top: -6px;
+      right: -6px;
+      min-width: 22px;
+      height: 22px;
+      border-radius: 11px;
+      background: var(--pink-main);
+      color: white;
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 6px;
+    }
+
+    /* ========== Product Detail ========== */
+    .product-detail {
+      padding: 120px 48px 80px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 40px;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .breadcrumb a {
+      color: var(--text-secondary);
+      transition: color 0.3s ease;
+    }
+
+    .breadcrumb a:hover {
+      color: var(--purple-light);
+    }
+
+    .breadcrumb-separator {
+      color: var(--text-muted);
+    }
+
+    .product-main {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      margin-bottom: 80px;
+    }
+
+    /* ========== Product Gallery ========== */
+    .product-gallery {
+      position: sticky;
+      top: 120px;
+      height: fit-content;
+    }
+
+    .gallery-main {
+      width: 100%;
+      aspect-ratio: 1;
+      border-radius: var(--radius-lg);
+      background: var(--gradient-card);
+      border: 2px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .gallery-main-emoji {
+      font-size: 200px;
+      filter: drop-shadow(0 20px 40px rgba(0,0,0,0.4));
+      animation: float 4s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0) rotate(-5deg); }
+      50% { transform: translateY(-15px) rotate(5deg); }
+    }
+
+    .gallery-badge {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 700;
+      background: linear-gradient(135deg, #EF4444, #EC4899);
+      color: white;
+    }
+
+    .gallery-serial {
+      position: absolute;
+      bottom: 20px;
+      right: 20px;
+      padding: 6px 14px;
+      border-radius: 16px;
+      background: rgba(0,0,0,0.6);
+      font-size: 13px;
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    .gallery-thumbs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    .gallery-thumb {
+      aspect-ratio: 1;
+      border-radius: var(--radius-sm);
+      background: var(--gradient-card);
+      border: 2px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-size: 40px;
+    }
+
+    .gallery-thumb:hover, .gallery-thumb.active {
+      border-color: var(--purple-main);
+      transform: scale(1.05);
+    }
+
+    /* ========== Product Info ========== */
+    .product-info {
+      padding-top: 20px;
+    }
+
+    .product-tag-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 16px;
+      border-radius: 20px;
+      background: rgba(239, 68, 68, 0.2);
+      border: 1px solid rgba(239, 68, 68, 0.3);
+      font-size: 13px;
+      font-weight: 600;
+      color: #FCA5A5;
+      margin-bottom: 16px;
+    }
+
+    .product-title {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 42px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      line-height: 1.2;
+    }
+
+    .product-series-name {
+      font-size: 18px;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+
+    .product-rating {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .rating-stars {
+      font-size: 20px;
+      letter-spacing: 2px;
+    }
+
+    .rating-text {
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .product-price-box {
+      padding: 24px;
+      border-radius: var(--radius-md);
+      background: rgba(124, 58, 237, 0.1);
+      border: 2px solid var(--border-color);
+      margin-bottom: 32px;
+    }
+
+    .product-price-label {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .product-price-main {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 48px;
+      font-weight: 700;
+      color: var(--yellow-accent);
+    }
+
+    .product-price-symbol {
+      font-size: 28px;
+    }
+
+    .product-price-original {
+      font-size: 18px;
+      color: var(--text-muted);
+      text-decoration: line-through;
+      margin-left: 12px;
+    }
+
+    .product-desc {
+      font-size: 16px;
+      color: var(--text-secondary);
+      line-height: 1.8;
+      margin-bottom: 32px;
+    }
+
+    .product-specs {
+      margin-bottom: 32px;
+    }
+
+    .spec-title {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .spec-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .spec-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      background: rgba(45, 27, 78, 0.5);
+      font-size: 14px;
+    }
+
+    .spec-icon {
+      font-size: 18px;
+    }
+
+    .spec-label {
+      color: var(--text-muted);
+    }
+
+    .spec-value {
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+
+    .product-actions {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 16px 36px;
+      border-radius: 50px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 17px;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      transition: all 0.3s ease;
+    }
+
+    .btn-primary {
+      background: var(--gradient-btn);
+      color: white;
+      box-shadow: 0 6px 24px rgba(124, 58, 237, 0.5);
+      flex: 2;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 36px rgba(124, 58, 237, 0.7);
+    }
+
+    .btn-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: rgba(124, 58, 237, 0.15);
+      border: 2px solid var(--border-color);
+      color: var(--text-primary);
+      font-size: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .btn-icon:hover {
+      background: rgba(124, 58, 237, 0.3);
+      border-color: var(--purple-main);
+      transform: scale(1.1);
+    }
+
+    .btn-icon.active {
+      background: var(--pink-main);
+      border-color: var(--pink-main);
+    }
+
+    .product-meta {
+      padding: 20px;
+      border-radius: var(--radius-sm);
+      background: rgba(45, 27, 78, 0.3);
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.8;
+    }
+
+    .product-meta-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* ========== Tabs Section ========== */
+    .tabs-section {
+      margin-bottom: 80px;
+    }
+
+    .tabs-header {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 32px;
+      border-bottom: 2px solid var(--border-color);
+    }
+
+    .tab-btn {
+      padding: 16px 32px;
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-family: 'Fredoka', sans-serif;
+      font-size: 16px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+
+    .tab-btn:hover {
+      color: var(--text-secondary);
+    }
+
+    .tab-btn.active {
+      color: var(--purple-light);
+    }
+
+    .tab-btn.active::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: var(--gradient-btn);
+    }
+
+    .tab-content {
+      display: none;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    .tab-content h3 {
+      font-size: 24px;
+      margin-bottom: 16px;
+    }
+
+    .tab-content p {
+      font-size: 16px;
+      color: var(--text-secondary);
+      line-height: 1.8;
+      margin-bottom: 16px;
+    }
+
+    .tab-content ul {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .tab-content ul li {
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 15px;
+      color: var(--text-secondary);
+    }
+
+    .tab-content ul li:last-child {
+      border-bottom: none;
+    }
+
+    /* ========== Related Products ========== */
+    .related-section {
+      margin-bottom: 80px;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+
+    .section-emoji {
+      font-size: 48px;
+      margin-bottom: 16px;
+      display: block;
+    }
+
+    .section-title {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 36px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .section-desc {
+      font-size: 17px;
+      color: var(--text-secondary);
+    }
+
+    .related-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+
+    .product-card {
+      background: var(--gradient-card);
+      border: 2px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      cursor: pointer;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .product-card:hover {
+      transform: translateY(-10px) rotate(-1deg);
+      border-color: var(--purple-main);
+      box-shadow: var(--shadow-glow), var(--shadow-card);
+    }
+
+    .product-card-img {
+      width: 100%;
+      aspect-ratio: 1;
+      background: linear-gradient(135deg, #2D1B4E, #1F1035);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 80px;
+      transition: transform 0.5s ease;
+    }
+
+    .product-card:hover .product-card-img {
+      transform: scale(1.1);
+    }
+
+    .product-card-info {
+      padding: 20px;
+    }
+
+    .product-card-name {
+      font-size: 17px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .product-card-series {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .product-card-price {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--yellow-accent);
+    }
+
+    /* ========== Footer ========== */
+    .footer {
+      padding: 60px 48px 40px;
+      border-top: 2px solid var(--border-color);
+      background: var(--bg-dark);
+    }
+
+    .footer-content {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 40px;
+    }
+
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .footer-brand-emoji { font-size: 32px; }
+
+    .footer-brand-name {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 22px;
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--purple-light), var(--pink-light));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .footer-brand-desc {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.8;
+      margin-bottom: 20px;
+    }
+
+    .footer-social {
+      display: flex;
+      gap: 12px;
+    }
+
+    .footer-social-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(124, 58, 237, 0.15);
+      border: 2px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .footer-social-icon:hover {
+      background: rgba(124, 58, 237, 0.3);
+      border-color: var(--purple-main);
+      transform: scale(1.1);
+    }
+
+    .footer-col-title {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .footer-links a {
+      font-size: 14px;
+      color: var(--text-muted);
+      transition: color 0.3s ease;
+    }
+
+    .footer-links a:hover { color: var(--purple-light); }
+
+    .footer-bottom {
+      max-width: 1100px;
+      margin: 40px auto 0;
+      padding-top: 24px;
+      border-top: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* ========== Responsive ========== */
+    @media (max-width: 1024px) {
+      .navbar { padding: 0 24px; }
+      .product-detail { padding: 120px 24px 80px; }
+      .product-main { grid-template-columns: 1fr; gap: 40px; }
+      .product-gallery { position: static; }
+      .related-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-content { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .product-title { font-size: 32px; }
+      .product-price-main { font-size: 36px; }
+      .product-actions { flex-direction: column; }
+      .btn-primary { width: 100%; }
+      .spec-list { grid-template-columns: 1fr; }
+      .related-grid { grid-template-columns: 1fr; max-width: 320px; margin: 0 auto; }
+      .footer-content { grid-template-columns: 1fr; }
+      .footer-bottom { flex-direction: column; gap: 8px; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="navbar">
+    <a href="index.html" class="nav-brand">
+      <span class="nav-logo-emoji">👾</span>
+      <span class="nav-logo-text">邪恶小伍</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">首页</a></li>
+      <li><a href="products.html">全部玩偶</a></li>
+      <li><a href="#blindbox">盲盒</a></li>
+      <li><a href="#series">系列</a></li>
+    </ul>
+    <div class="nav-actions">
+      <div class="nav-icon-btn">🔍</div>
+      <div class="nav-icon-btn">
+        🛒
+        <span class="cart-badge" id="cartBadge">0</span>
+      </div>
+      <div class="nav-icon-btn">👤</div>
+    </div>
+  </nav>
+
+  <!-- Product Detail -->
+  <section class="product-detail">
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+      <a href="index.html">首页</a>
+      <span class="breadcrumb-separator">/</span>
+      <a href="products.html">全部玩偶</a>
+      <span class="breadcrumb-separator">/</span>
+      <span>暗黑骑士</span>
+    </div>
+
+    <!-- Product Main -->
+    <div class="product-main">
+      <!-- Gallery -->
+      <div class="product-gallery">
+        <div class="gallery-main">
+          <span class="gallery-main-emoji">👾</span>
+          <span class="gallery-badge">🔥 爆款</span>
+          <span class="gallery-serial">#001</span>
+        </div>
+        <div class="gallery-thumbs">
+          <div class="gallery-thumb active">👾</div>
+          <div class="gallery-thumb">📦</div>
+          <div class="gallery-thumb">🎨</div>
+          <div class="gallery-thumb">✨</div>
+        </div>
+      </div>
+
+      <!-- Info -->
+      <div class="product-info">
+        <div class="product-tag-badge">🔥 爆款热卖</div>
+        <h1 class="product-title">暗黑骑士</h1>
+        <div class="product-series-name">邪恶起源系列</div>
+        
+        <div class="product-rating">
+          <span class="rating-stars">⭐⭐⭐⭐⭐</span>
+          <span class="rating-text">4.9 (128条评价)</span>
+        </div>
+
+        <div class="product-price-box">
+          <div class="product-price-label">售价</div>
+          <div>
+            <span class="product-price-main">
+              <span class="product-price-symbol">¥</span>299
+            </span>
+            <span class="product-price-original">¥399</span>
+          </div>
+        </div>
+
+        <p class="product-desc">
+          暗黑骑士是邪恶小伍系列的开山之作，融合了中世纪骑士精神与暗黑美学。每一只都由设计师手工绘制，限量编号发售，是收藏爱好者的必入之选。
+        </p>
+
+        <div class="product-specs">
+          <div class="spec-title">产品规格</div>
+          <div class="spec-list">
+            <div class="spec-item">
+              <span class="spec-icon">📏</span>
+              <span class="spec-label">尺寸：</span>
+              <span class="spec-value">15cm</span>
+            </div>
+            <div class="spec-item">
+              <span class="spec-icon">⚖️</span>
+              <span class="spec-label">重量：</span>
+              <span class="spec-value">280g</span>
+            </div>
+            <div class="spec-item">
+              <span class="spec-icon">🎨</span>
+              <span class="spec-label">材质：</span>
+              <span class="spec-value">环保PVC</span>
+            </div>
+            <div class="spec-item">
+              <span class="spec-icon">🔢</span>
+              <span class="spec-label">限量：</span>
+              <span class="spec-value">500只</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-actions">
+          <button class="btn btn-primary" onclick="addToCart()">
+            🛒 立即购买
+          </button>
+          <button class="btn-icon" id="favoriteBtn" onclick="toggleFavorite()">
+            🤍
+          </button>
+          <button class="btn-icon">
+            💬
+          </button>
+        </div>
+
+        <div class="product-meta">
+          <div class="product-meta-item">📦 顺丰包邮，预计3-5天送达</div>
+          <div class="product-meta-item">🔄 7天无理由退换</div>
+          <div class="product-meta-item">🛡️ 正品保障，假一赔十</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tabs Section -->
+    <div class="tabs-section">
+      <div class="tabs-header">
+        <button class="tab-btn active" data-tab="detail">商品详情</button>
+        <button class="tab-btn" data-tab="specs">规格参数</button>
+        <button class="tab-btn" data-tab="reviews">用户评价</button>
+      </div>
+
+      <div class="tab-content active" id="tab-detail">
+        <h3>🎨 设计理念</h3>
+        <p>
+          暗黑骑士灵感来源于中世纪骑士传说与现代暗黑美学的碰撞。设计师将传统的骑士盔甲元素与邪恶小伍独特的可爱风格融合，创造出一个既威武又萌趣的角色。
+        </p>
+        <p>
+          每一只暗黑骑士都经过设计师手工绘制，从盔甲的纹理到表情的细节，都力求完美。限量500只，每只都有独立编号，是真正的收藏品。
+        </p>
+        <h3>✨ 产品特色</h3>
+        <ul>
+          <li>🎨 设计师原创手绘，独一无二</li>
+          <li>🔢 限量500只，独立编号</li>
+          <li>📦 精装礼盒包装，送礼自用两相宜</li>
+          <li>🛡️ 环保PVC材质，安全无毒</li>
+          <li>🎁 附赠收藏证书和展示底座</li>
+        </ul>
+      </div>
+
+      <div class="tab-content" id="tab-specs">
+        <h3>📋 详细规格</h3>
+        <ul>
+          <li><strong>产品名称：</strong>暗黑骑士 #001</li>
+          <li><strong>系列：</strong>邪恶起源系列</li>
+          <li><strong>尺寸：</strong>高约15cm</li>
+          <li><strong>重量：</strong>约280g</li>
+          <li><strong>材质：</strong>环保PVC + ABS</li>
+          <li><strong>涂装：</strong>手工喷涂，哑光质感</li>
+          <li><strong>限量：</strong>全球限量500只</li>
+          <li><strong>包装：</strong>定制礼盒 + 收藏证书 + 展示底座</li>
+          <li><strong>产地：</strong>中国</li>
+        </ul>
+      </div>
+
+      <div class="tab-content" id="tab-reviews">
+        <h3>⭐ 用户评价 (128)</h3>
+        <ul>
+          <li>
+            <span>⭐⭐⭐⭐⭐</span>
+            <span>做工非常精细，涂装很有质感，包装也很精美，值得收藏！</span>
+          </li>
+          <li>
+            <span>⭐⭐⭐⭐⭐</span>
+            <span>实物比图片还好看，暗黑风格很酷，朋友都问我在哪买的</span>
+          </li>
+          <li>
+            <span>⭐⭐⭐⭐⭐</span>
+            <span>限量编号很有收藏价值，已经集齐邪恶起源系列了</span>
+          </li>
+          <li>
+            <span>⭐⭐⭐⭐⭐</span>
+            <span>发货很快，包装很用心，玩偶质量很好，好评！</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Related Products -->
+    <div class="related-section">
+      <div class="section-header">
+        <span class="section-emoji">🎁</span>
+        <h2 class="section-title">猜你喜欢</h2>
+        <p class="section-desc">同系列精选推荐</p>
+      </div>
+      <div class="related-grid">
+        <a href="product-detail.html" class="product-card">
+          <div class="product-card-img">👿</div>
+          <div class="product-card-info">
+            <div class="product-card-name">小恶魔</div>
+            <div class="product-card-series">邪恶起源系列</div>
+            <div class="product-card-price">¥329</div>
+          </div>
+        </a>
+        <a href="product-detail.html" class="product-card">
+          <div class="product-card-img">💀</div>
+          <div class="product-card-info">
+            <div class="product-card-name">骷髅骑士</div>
+            <div class="product-card-series">暗黑骑士系列</div>
+            <div class="product-card-price">¥449</div>
+          </div>
+        </a>
+        <a href="product-detail.html" class="product-card">
+          <div class="product-card-img">🦇</div>
+          <div class="product-card-info">
+            <div class="product-card-name">暗夜蝙蝠</div>
+            <div class="product-card-series">暗夜行者系列</div>
+            <div class="product-card-price">¥279</div>
+          </div>
+        </a>
+        <a href="product-detail.html" class="product-card">
+          <div class="product-card-img">👹</div>
+          <div class="product-card-info">
+            <div class="product-card-name">赤鬼将军</div>
+            <div class="product-card-series">东方妖魔系列</div>
+            <div class="product-card-price">¥599</div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div>
+        <div class="footer-brand">
+          <span class="footer-brand-emoji">👾</span>
+          <span class="footer-brand-name">邪恶小伍</span>
+        </div>
+        <div class="footer-brand-desc">
+          潮流玩偶独立品牌<br>
+          每一只都是独一无二的艺术品
+        </div>
+        <div class="footer-social">
+          <div class="footer-social-icon">📱</div>
+          <div class="footer-social-icon">💬</div>
+          <div class="footer-social-icon">📷</div>
+          <div class="footer-social-icon">🎵</div>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">产品</div>
+        <ul class="footer-links">
+          <li><a href="#">全部玩偶</a></li>
+          <li><a href="#">新品上市</a></li>
+          <li><a href="#">限量系列</a></li>
+          <li><a href="#">盲盒</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">帮助</div>
+        <ul class="footer-links">
+          <li><a href="#">常见问题</a></li>
+          <li><a href="#">配送说明</a></li>
+          <li><a href="#">退换政策</a></li>
+          <li><a href="#">联系客服</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">关于</div>
+        <ul class="footer-links">
+          <li><a href="#">品牌故事</a></li>
+          <li><a href="#">设计师</a></li>
+          <li><a href="#">合作洽谈</a></li>
+          <li><a href="#">加入我们</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 邪恶小伍 XIAOWU. All rights reserved.</span>
+      <span>莆田市秀屿区柘梧电子商务商行</span>
+    </div>
+  </footer>
+
+  <script>
+    let cartCount = 0;
+    let isFavorite = false;
+
+    // Add to cart
+    function addToCart() {
+      cartCount++;
+      document.getElementById('cartBadge').textContent = cartCount;
+      
+      // Show feedback
+      const btn = event.target;
+      const originalText = btn.innerHTML;
+      btn.innerHTML = '✓ 已加入购物车';
+      btn.style.background = 'linear-gradient(135deg, #10B981, #059669)';
+      
+      setTimeout(() => {
+        btn.innerHTML = originalText;
+        btn.style.background = '';
+      }, 2000);
+    }
+
+    // Toggle favorite
+    function toggleFavorite() {
+      isFavorite = !isFavorite;
+      const btn = document.getElementById('favoriteBtn');
+      btn.innerHTML = isFavorite ? '❤️' : '🤍';
+      btn.classList.toggle('active', isFavorite);
+    }
+
+    // Tabs
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        // Remove active from all
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+        
+        // Add active to clicked
+        btn.classList.add('active');
+        const tabId = 'tab-' + btn.dataset.tab;
+        document.getElementById(tabId).classList.add('active');
+      });
+    });
+
+    // Gallery thumbs
+    document.querySelectorAll('.gallery-thumb').forEach(thumb => {
+      thumb.addEventListener('click', () => {
+        document.querySelectorAll('.gallery-thumb').forEach(t => t.classList.remove('active'));
+        thumb.classList.add('active');
+        
+        // Update main image
+        const emoji = thumb.textContent;
+        document.querySelector('.gallery-main-emoji').textContent = emoji;
+      });
+    });
+  </script>
+
+</body>
+</html>

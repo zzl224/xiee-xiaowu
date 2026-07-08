@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>全部玩偶 | 邪恶小伍 XIAOWU</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #1A0B2E;
+      --bg-card: #2D1B4E;
+      --bg-card-hover: #3D2560;
+      --purple-deep: #4C1D95;
+      --purple-main: #7C3AED;
+      --purple-light: #A78BFA;
+      --purple-glow: rgba(124, 58, 237, 0.4);
+      --pink-main: #EC4899;
+      --pink-light: #F472B6;
+      --yellow-accent: #FCD34D;
+      --cyan-accent: #22D3EE;
+      --text-primary: #F8F5FF;
+      --text-secondary: #C4B5E0;
+      --text-muted: #8B7BA8;
+      --border-color: rgba(167, 139, 250, 0.2);
+      --gradient-card: linear-gradient(145deg, #2D1B4E, #1F1035);
+      --gradient-btn: linear-gradient(135deg, #7C3AED, #EC4899);
+      --shadow-glow: 0 0 40px rgba(124, 58, 237, 0.4);
+      --shadow-card: 0 8px 32px rgba(0, 0, 0, 0.4);
+      --radius-sm: 12px;
+      --radius-md: 20px;
+      --radius-lg: 28px;
+      --radius-xl: 40px;
+    }
+
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Fredoka', -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif;
+      background: var(--bg-dark);
+      color: var(--text-primary);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    a { text-decoration: none; color: inherit; }
+    img { max-width: 100%; display: block; }
+
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: var(--bg-dark); }
+    ::-webkit-scrollbar-thumb { background: var(--purple-deep); border-radius: 4px; }
+
+    /* ========== Navigation ========== */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      padding: 0 48px;
+      height: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(26, 11, 46, 0.9);
+      backdrop-filter: blur(20px);
+      border-bottom: 2px solid var(--border-color);
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+    }
+
+    .nav-logo-emoji {
+      font-size: 36px;
+      filter: drop-shadow(0 0 10px var(--purple-glow));
+    }
+
+    .nav-logo-text {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 28px;
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--purple-light), var(--pink-light));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: all 0.3s ease;
+    }
+
+    .nav-links a:hover, .nav-links a.active {
+      color: var(--purple-light);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .nav-icon-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(124, 58, 237, 0.15);
+      border: 2px solid var(--border-color);
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-size: 20px;
+      position: relative;
+    }
+
+    .nav-icon-btn:hover {
+      background: rgba(124, 58, 237, 0.3);
+      border-color: var(--purple-main);
+      transform: scale(1.1);
+    }
+
+    .cart-badge {
+      position: absolute;
+      top: -6px;
+      right: -6px;
+      min-width: 22px;
+      height: 22px;
+      border-radius: 11px;
+      background: var(--pink-main);
+      color: white;
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 6px;
+    }
+
+    /* ========== Page Header ========== */
+    .page-header {
+      padding: 120px 48px 60px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .page-header-bg {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #1A0B2E 0%, #2D1B4E 50%, #1A0B2E 100%);
+    }
+
+    .page-header-blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(100px);
+      opacity: 0.4;
+    }
+
+    .page-header-blob-1 {
+      width: 400px;
+      height: 400px;
+      background: var(--purple-deep);
+      top: -20%;
+      left: -10%;
+    }
+
+    .page-header-blob-2 {
+      width: 300px;
+      height: 300px;
+      background: var(--pink-main);
+      bottom: -20%;
+      right: -10%;
+      opacity: 0.2;
+    }
+
+    .page-header-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .page-header-emoji {
+      font-size: 64px;
+      margin-bottom: 16px;
+      display: block;
+    }
+
+    .page-header h1 {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 48px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .page-header p {
+      font-size: 18px;
+      color: var(--text-secondary);
+      max-width: 500px;
+      margin: 0 auto;
+    }
+
+    /* ========== Filter Bar ========== */
+    .filter-bar {
+      padding: 0 48px;
+      margin-bottom: 40px;
+      position: sticky;
+      top: 80px;
+      z-index: 100;
+      background: rgba(26, 11, 46, 0.95);
+      backdrop-filter: blur(20px);
+      padding-top: 20px;
+      padding-bottom: 20px;
+      border-bottom: 2px solid var(--border-color);
+    }
+
+    .filter-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .search-box {
+      flex: 1;
+      min-width: 280px;
+      position: relative;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 14px 20px 14px 48px;
+      border-radius: 50px;
+      border: 2px solid var(--border-color);
+      background: rgba(45, 27, 78, 0.8);
+      color: var(--text-primary);
+      font-family: 'Fredoka', sans-serif;
+      font-size: 15px;
+      outline: none;
+      transition: all 0.3s ease;
+    }
+
+    .search-input::placeholder { color: var(--text-muted); }
+
+    .search-input:focus {
+      border-color: var(--purple-main);
+      background: rgba(45, 27, 78, 1);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 18px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 18px;
+      color: var(--text-muted);
+    }
+
+    .filter-tags {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .filter-tag {
+      padding: 10px 20px;
+      border-radius: 50px;
+      background: rgba(124, 58, 237, 0.15);
+      border: 2px solid var(--border-color);
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .filter-tag:hover, .filter-tag.active {
+      background: rgba(124, 58, 237, 0.3);
+      border-color: var(--purple-main);
+      color: var(--purple-light);
+    }
+
+    .sort-select {
+      padding: 12px 20px;
+      border-radius: 50px;
+      border: 2px solid var(--border-color);
+      background: rgba(45, 27, 78, 0.8);
+      color: var(--text-primary);
+      font-family: 'Fredoka', sans-serif;
+      font-size: 14px;
+      outline: none;
+      cursor: pointer;
+    }
+
+    /* ========== Products Grid ========== */
+    .products-section {
+      padding: 40px 48px 100px;
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .product-card {
+      background: var(--gradient-card);
+      border: 2px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      cursor: pointer;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+    }
+
+    .product-card:hover {
+      transform: translateY(-10px) rotate(-1deg);
+      border-color: var(--purple-main);
+      box-shadow: var(--shadow-glow), var(--shadow-card);
+    }
+
+    .product-img-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1;
+      overflow: hidden;
+      background: linear-gradient(135deg, #2D1B4E, #1F1035);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .product-emoji {
+      font-size: 80px;
+      transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+      filter: drop-shadow(0 10px 20px rgba(0,0,0,0.3));
+    }
+
+    .product-card:hover .product-emoji {
+      transform: scale(1.15) rotate(5deg);
+    }
+
+    .product-tag {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .tag-hot { background: linear-gradient(135deg, #EF4444, #EC4899); color: white; }
+    .tag-new { background: linear-gradient(135deg, var(--purple-main), var(--cyan-accent)); color: white; }
+    .tag-limited { background: linear-gradient(135deg, #F59E0B, #EF4444); color: white; }
+    .tag-sale { background: linear-gradient(135deg, #10B981, #059669); color: white; }
+
+    .product-serial {
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      padding: 4px 10px;
+      border-radius: 12px;
+      background: rgba(0,0,0,0.5);
+      font-size: 11px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .product-info {
+      padding: 20px;
+    }
+
+    .product-name {
+      font-size: 17px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .product-series {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .product-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .product-price {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--yellow-accent);
+    }
+
+    .product-price-symbol {
+      font-size: 14px;
+    }
+
+    .product-buy-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--gradient-btn);
+      border: none;
+      color: white;
+      font-size: 22px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s ease;
+      opacity: 0;
+      transform: scale(0.7);
+    }
+
+    .product-card:hover .product-buy-btn {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .product-buy-btn:hover {
+      transform: scale(1.15) !important;
+      box-shadow: 0 4px 15px rgba(124, 58, 237, 0.6);
+    }
+
+    /* ========== Results Info ========== */
+    .results-info {
+      max-width: 1200px;
+      margin: 0 auto 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    .results-count {
+      font-weight: 500;
+    }
+
+    .results-count span {
+      color: var(--purple-light);
+      font-weight: 700;
+    }
+
+    /* ========== No Results ========== */
+    .no-results {
+      text-align: center;
+      padding: 80px 20px;
+      display: none;
+    }
+
+    .no-results.show {
+      display: block;
+    }
+
+    .no-results-emoji {
+      font-size: 80px;
+      margin-bottom: 20px;
+      opacity: 0.5;
+    }
+
+    .no-results h3 {
+      font-size: 24px;
+      margin-bottom: 12px;
+      color: var(--text-secondary);
+    }
+
+    .no-results p {
+      color: var(--text-muted);
+    }
+
+    /* ========== Footer ========== */
+    .footer {
+      padding: 60px 48px 40px;
+      border-top: 2px solid var(--border-color);
+      background: var(--bg-dark);
+    }
+
+    .footer-content {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 40px;
+    }
+
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .footer-brand-emoji { font-size: 32px; }
+
+    .footer-brand-name {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 22px;
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--purple-light), var(--pink-light));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .footer-brand-desc {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.8;
+      margin-bottom: 20px;
+    }
+
+    .footer-social {
+      display: flex;
+      gap: 12px;
+    }
+
+    .footer-social-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(124, 58, 237, 0.15);
+      border: 2px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .footer-social-icon:hover {
+      background: rgba(124, 58, 237, 0.3);
+      border-color: var(--purple-main);
+      transform: scale(1.1);
+    }
+
+    .footer-col-title {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .footer-links a {
+      font-size: 14px;
+      color: var(--text-muted);
+      transition: color 0.3s ease;
+    }
+
+    .footer-links a:hover { color: var(--purple-light); }
+
+    .footer-bottom {
+      max-width: 1100px;
+      margin: 40px auto 0;
+      padding-top: 24px;
+      border-top: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* ========== Responsive ========== */
+    @media (max-width: 1024px) {
+      .navbar { padding: 0 24px; }
+      .page-header { padding: 120px 24px 60px; }
+      .filter-bar { padding: 20px 24px; }
+      .products-section { padding: 40px 24px 100px; }
+      .products-grid { grid-template-columns: repeat(3, 1fr); }
+      .footer-content { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .page-header h1 { font-size: 36px; }
+      .filter-container { flex-direction: column; align-items: stretch; }
+      .search-box { min-width: 100%; }
+      .products-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+      .footer-content { grid-template-columns: 1fr; }
+      .footer-bottom { flex-direction: column; gap: 8px; text-align: center; }
+    }
+
+    @media (max-width: 480px) {
+      .products-grid { grid-template-columns: 1fr; max-width: 320px; margin: 0 auto; }
+    }
+
+    /* ========== Animations ========== */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="navbar">
+    <a href="index.html" class="nav-brand">
+      <span class="nav-logo-emoji">👾</span>
+      <span class="nav-logo-text">邪恶小伍</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">首页</a></li>
+      <li><a href="products.html" class="active">全部玩偶</a></li>
+      <li><a href="#blindbox">盲盒</a></li>
+      <li><a href="#series">系列</a></li>
+    </ul>
+    <div class="nav-actions">
+      <div class="nav-icon-btn">🔍</div>
+      <div class="nav-icon-btn">
+        🛒
+        <span class="cart-badge" id="cartBadge">0</span>
+      </div>
+      <div class="nav-icon-btn">👤</div>
+    </div>
+  </nav>
+
+  <!-- Page Header -->
+  <section class="page-header">
+    <div class="page-header-bg">
+      <div class="page-header-blob page-header-blob-1"></div>
+      <div class="page-header-blob page-header-blob-2"></div>
+    </div>
+    <div class="page-header-content">
+      <span class="page-header-emoji">🎁</span>
+      <h1>全部玩偶</h1>
+      <p>探索所有邪恶小伍，找到你的专属小恶魔</p>
+    </div>
+  </section>
+
+  <!-- Filter Bar -->
+  <div class="filter-bar">
+    <div class="filter-container">
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" class="search-input" id="searchInput" placeholder="搜索玩偶名称、系列...">
+      </div>
+      <div class="filter-tags">
+        <span class="filter-tag active" data-filter="all">全部</span>
+        <span class="filter-tag" data-filter="hot">🔥 爆款</span>
+        <span class="filter-tag" data-filter="new">✨ 新品</span>
+        <span class="filter-tag" data-filter="limited">💎 限定</span>
+        <span class="filter-tag" data-filter="sale">🎉 特惠</span>
+      </div>
+      <select class="sort-select" id="sortSelect">
+        <option value="default">默认排序</option>
+        <option value="price-low">价格从低到高</option>
+        <option value="price-high">价格从高到低</option>
+        <option value="newest">最新上架</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Products Section -->
+  <section class="products-section">
+    <div class="results-info">
+      <div class="results-count">
+        共找到 <span id="resultsCount">0</span> 个玩偶
+      </div>
+    </div>
+
+    <div class="products-grid" id="productsGrid">
+      <!-- Products will be generated by JavaScript -->
+    </div>
+
+    <div class="no-results" id="noResults">
+      <div class="no-results-emoji">🔍</div>
+      <h3>没有找到匹配的玩偶</h3>
+      <p>试试其他关键词或筛选条件</p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div>
+        <div class="footer-brand">
+          <span class="footer-brand-emoji">👾</span>
+          <span class="footer-brand-name">邪恶小伍</span>
+        </div>
+        <div class="footer-brand-desc">
+          潮流玩偶独立品牌<br>
+          每一只都是独一无二的艺术品
+        </div>
+        <div class="footer-social">
+          <div class="footer-social-icon">📱</div>
+          <div class="footer-social-icon">💬</div>
+          <div class="footer-social-icon">📷</div>
+          <div class="footer-social-icon">🎵</div>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">产品</div>
+        <ul class="footer-links">
+          <li><a href="#">全部玩偶</a></li>
+          <li><a href="#">新品上市</a></li>
+          <li><a href="#">限量系列</a></li>
+          <li><a href="#">盲盒</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">帮助</div>
+        <ul class="footer-links">
+          <li><a href="#">常见问题</a></li>
+          <li><a href="#">配送说明</a></li>
+          <li><a href="#">退换政策</a></li>
+          <li><a href="#">联系客服</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">关于</div>
+        <ul class="footer-links">
+          <li><a href="#">品牌故事</a></li>
+          <li><a href="#">设计师</a></li>
+          <li><a href="#">合作洽谈</a></li>
+          <li><a href="#">加入我们</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 邪恶小伍 XIAOWU. All rights reserved.</span>
+      <span>莆田市秀屿区柘梧电子商务商行</span>
+    </div>
+  </footer>
+
+  <script>
+    // Product data
+    const products = [
+      { id: 1, name: '暗黑骑士', series: '邪恶起源系列', emoji: '👾', img: 'images/products/01-dark-knight.png', price: 299, tag: 'hot', serial: '#001' },
+      { id: 2, name: '南瓜怪客', series: '万圣节限定', emoji: '🎃', img: 'images/products/02-pumpkin-monster.png', price: 399, tag: 'new', serial: '#012' },
+      { id: 3, name: '赤鬼将军', series: '东方妖魔系列', emoji: '👹', img: 'images/products/03-red-demon-general.png', price: 599, tag: 'limited', serial: '#007' },
+      { id: 4, name: '机械暴走', series: '赛博朋克系列', emoji: '🤖', img: 'images/products/04-mechanical-rampage.png', price: 349, tag: 'hot', serial: '#023' },
+      { id: 5, name: '骷髅骑士', series: '暗黑骑士系列', emoji: '💀', img: 'images/products/05-skeleton-knight.png', price: 449, tag: 'new', serial: '#031' },
+      { id: 6, name: '暗影龙', series: '神话传说系列', emoji: '🐉', img: 'images/products/06-shadow-dragon.png', price: 899, tag: 'limited', serial: '#088' },
+      { id: 7, name: '暗夜蝙蝠', series: '暗夜行者系列', emoji: '🦇', img: 'images/products/07-night-bat.png', price: 279, tag: 'hot', serial: '#015' },
+      { id: 8, name: '小恶魔', series: '邪恶起源系列', emoji: '👿', img: 'images/products/08-little-demon.png', price: 329, tag: 'new', serial: '#066' },
+      { id: 9, name: '幽灵战士', series: '暗黑骑士系列', emoji: '👻', img: 'images/products/09-ghost-warrior.png', price: 359, tag: 'sale', serial: '#042' },
+      { id: 10, name: '毒液蜘蛛', series: '暗黑生物系列', emoji: '🕷️', img: 'images/products/10-venom-spider.png', price: 289, tag: 'hot', serial: '#019' },
+      { id: 11, name: '火焰凤凰', series: '神话传说系列', emoji: '🦅', img: 'images/products/11-fire-phoenix.png', price: 799, tag: 'limited', serial: '#077' },
+      { id: 12, name: '冰霜巨人', series: '北欧神话系列', emoji: '🧊', img: 'images/products/12-ice-giant.png', price: 699, tag: 'new', serial: '#055' },
+      { id: 13, name: '雷电战神', series: '北欧神话系列', emoji: '⚡', img: 'images/products/13-thunder-warrior.png', price: 649, tag: 'hot', serial: '#033' },
+      { id: 14, name: '暗影刺客', series: '暗夜行者系列', emoji: '🥷', img: 'images/products/14-shadow-assassin.png', price: 429, tag: 'new', serial: '#048' },
+      { id: 15, name: '吸血鬼伯爵', series: '暗黑骑士系列', emoji: '🧛', img: 'images/products/15-zombie-king.png', price: 549, tag: 'limited', serial: '#061' },
+      { id: 16, name: '狼人战士', series: '暗黑生物系列', emoji: '🐺', img: 'images/products/16-witch.png', price: 479, tag: 'hot', serial: '#027' },
+      { id: 17, name: '僵尸王', series: '万圣节限定', emoji: '🧟', img: 'images/products/17-unicorn.png', price: 389, tag: 'sale', serial: '#038' },
+      { id: 18, name: '女巫', series: '万圣节限定', emoji: '🧙', img: 'images/products/18-phoenix-nirvana.png', price: 419, tag: 'new', serial: '#044' },
+      { id: 19, name: '独角兽', series: '梦幻系列', emoji: '🦄', img: 'images/products/19-sea-god-poseidon.png', price: 599, tag: 'limited', serial: '#072' },
+      { id: 20, name: '凤凰涅槃', series: '神话传说系列', emoji: '🔥', img: 'images/products/20-phoenix-nirvana.png', price: 849, tag: 'limited', serial: '#099' },
+      { id: 21, name: '海神波塞冬', series: '北欧神话系列', emoji: '🔱', img: 'images/products/21-sea-god-poseidon.png', price: 729, tag: 'new', serial: '#058' },
+      { id: 22, name: '冥王哈迪斯', series: '北欧神话系列', emoji: '💀', img: 'images/products/22-hades-king.png', price: 679, tag: 'hot', serial: '#036' },
+      { id: 23, name: '机械战警', series: '赛博朋克系列', emoji: '🦾', img: 'images/products/23-mech-warrior.png', price: 399, tag: 'sale', serial: '#029' },
+      { id: 24, name: '赛博忍者', series: '赛博朋克系列', emoji: '🥷', img: 'images/products/24-cyber-ninja.png', price: 449, tag: 'new', serial: '#051' },
+    ];
+
+    let currentFilter = 'all';
+    let currentSort = 'default';
+    let searchQuery = '';
+    let cartCount = 0;
+
+    // Render products
+    function renderProducts() {
+      const grid = document.getElementById('productsGrid');
+      const noResults = document.getElementById('noResults');
+      const resultsCount = document.getElementById('resultsCount');
+
+      let filtered = products.filter(p => {
+        const matchFilter = currentFilter === 'all' || p.tag === currentFilter;
+        const matchSearch = !searchQuery || 
+          p.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+          p.series.toLowerCase().includes(searchQuery.toLowerCase());
+        return matchFilter && matchSearch;
+      });
+
+      // Sort
+      if (currentSort === 'price-low') {
+        filtered.sort((a, b) => a.price - b.price);
+      } else if (currentSort === 'price-high') {
+        filtered.sort((a, b) => b.price - a.price);
+      } else if (currentSort === 'newest') {
+        filtered.sort((a, b) => b.id - a.id);
+      }
+
+      resultsCount.textContent = filtered.length;
+
+      if (filtered.length === 0) {
+        grid.style.display = 'none';
+        noResults.classList.add('show');
+        return;
+      }
+
+      grid.style.display = 'grid';
+      noResults.classList.remove('show');
+
+      grid.innerHTML = filtered.map(p => `
+        <div class="product-card fade-in">
+          <div class="product-img-wrap">
+            <img src="${p.img}" alt="${p.name}" class="product-img-real" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+            <span class="product-emoji" style="display:none;">${p.emoji}</span>
+            <span class="product-tag tag-${p.tag}">${getTagText(p.tag)}</span>
+            <span class="product-serial">${p.serial}</span>
+          </div>
+          <div class="product-info">
+            <div class="product-name">${p.name}</div>
+            <div class="product-series">${p.series}</div>
+            <div class="product-bottom">
+              <div class="product-price"><span class="product-price-symbol">¥</span>${p.price}</div>
+              <button class="product-buy-btn" onclick="addToCart(event)">+</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      // Animate
+      setTimeout(() => {
+        document.querySelectorAll('.product-card.fade-in').forEach((el, i) => {
+          setTimeout(() => el.classList.add('visible'), i * 50);
+        });
+      }, 100);
+    }
+
+    function getTagText(tag) {
+      const texts = { hot: '爆款', new: '新品', limited: '限定', sale: '特惠' };
+      return texts[tag] || tag;
+    }
+
+    function addToCart(e) {
+      e.stopPropagation();
+      cartCount++;
+      document.getElementById('cartBadge').textContent = cartCount;
+      const btn = e.target;
+      btn.textContent = '✓';
+      setTimeout(() => { btn.textContent = '+'; }, 1000);
+    }
+
+    // Filter tags
+    document.querySelectorAll('.filter-tag').forEach(tag => {
+      tag.addEventListener('click', () => {
+        document.querySelectorAll('.filter-tag').forEach(t => t.classList.remove('active'));
+        tag.classList.add('active');
+        currentFilter = tag.dataset.filter;
+        renderProducts();
+      });
+    });
+
+    // Search
+    document.getElementById('searchInput').addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      renderProducts();
+    });
+
+    // Sort
+    document.getElementById('sortSelect').addEventListener('change', (e) => {
+      currentSort = e.target.value;
+      renderProducts();
+    });
+
+    // Initial render
+    renderProducts();
+  </script>
+
+</body>
+</html>

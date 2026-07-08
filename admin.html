@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>后台管理 | 邪恶小伍 XIAOWU</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #1A0B2E;
+      --bg-card: #2D1B4E;
+      --bg-card-hover: #3D2560;
+      --purple-deep: #4C1D95;
+      --purple-main: #7C3AED;
+      --purple-light: #A78BFA;
+      --purple-glow: rgba(124, 58, 237, 0.4);
+      --pink-main: #EC4899;
+      --pink-light: #F472B6;
+      --yellow-accent: #FCD34D;
+      --cyan-accent: #22D3EE;
+      --green-accent: #10B981;
+      --red-accent: #EF4444;
+      --orange-accent: #F59E0B;
+      --text-primary: #F8F5FF;
+      --text-secondary: #C4B5E0;
+      --text-muted: #8B7BA8;
+      --border-color: rgba(167, 139, 250, 0.2);
+      --gradient-card: linear-gradient(145deg, #2D1B4E, #1F1035);
+      --gradient-btn: linear-gradient(135deg, #7C3AED, #EC4899);
+      --shadow-glow: 0 0 40px rgba(124, 58, 237, 0.4);
+      --shadow-card: 0 8px 32px rgba(0, 0, 0, 0.4);
+      --radius-sm: 12px;
+      --radius-md: 20px;
+      --radius-lg: 28px;
+    }
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Fredoka', -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif;
+      background: var(--bg-dark);
+      color: var(--text-primary);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    a { text-decoration: none; color: inherit; }
+
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: var(--bg-dark); }
+    ::-webkit-scrollbar-thumb { background: var(--purple-deep); border-radius: 4px; }
+
+    /* Layout */
+    .admin-layout {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 280px;
+      background: var(--gradient-card);
+      border-right: 2px solid var(--border-color);
+      padding: 32px 0;
+      position: fixed;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      overflow-y: auto;
+    }
+
+    .sidebar-header {
+      padding: 0 24px 32px;
+      border-bottom: 2px solid var(--border-color);
+      margin-bottom: 24px;
+    }
+
+    .sidebar-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    .sidebar-logo {
+      font-size: 36px;
+      filter: drop-shadow(0 0 10px var(--purple-glow));
+    }
+
+    .sidebar-title {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 22px;
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--purple-light), var(--pink-light));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .sidebar-subtitle {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .sidebar-nav {
+      list-style: none;
+    }
+
+    .sidebar-nav-item {
+      margin-bottom: 8px;
+    }
+
+    .sidebar-nav-link {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 24px;
+      color: var(--text-secondary);
+      font-size: 15px;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      border-left: 3px solid transparent;
+    }
+
+    .sidebar-nav-link:hover {
+      background: rgba(124, 58, 237, 0.1);
+      color: var(--purple-light);
+    }
+
+    .sidebar-nav-link.active {
+      background: rgba(124, 58, 237, 0.15);
+      color: var(--purple-light);
+      border-left-color: var(--purple-main);
+    }
+
+    .sidebar-nav-icon {
+      font-size: 20px;
+    }
+
+    /* Main Content */
+    .main-content {
+      flex: 1;
+      margin-left: 280px;
+      padding: 32px 48px;
+    }
+
+    /* Header */
+    .admin-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 40px;
+    }
+
+    .page-title {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 32px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .page-title-icon {
+      font-size: 36px;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 16px;
+    }
+
+    .btn {
+      padding: 12px 24px;
+      border-radius: 50px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      border: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-primary {
+      background: var(--gradient-btn);
+      color: white;
+      box-shadow: 0 4px 16px rgba(124, 58, 237, 0.4);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 24px rgba(124, 58, 237, 0.6);
+    }
+
+    .btn-secondary {
+      background: rgba(124, 58, 237, 0.15);
+      border: 2px solid var(--border-color);
+      color: var(--text-secondary);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--purple-main);
+      color: var(--purple-light);
+    }
+
+    /* Stats Grid */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 24px;
+      margin-bottom: 40px;
+    }
+
+    .stat-card {
+      padding: 24px;
+      border-radius: var(--radius-lg);
+      background: var(--gradient-card);
+      border: 2px solid var(--border-color);
+      transition: all 0.3s ease;
+    }
+
+    .stat-card:hover {
+      border-color: var(--purple-main);
+      transform: translateY(-4px);
+    }
+
+    .stat-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .stat-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: rgba(124, 58, 237, 0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+    }
+
+    .stat-trend {
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .stat-trend.up {
+      background: rgba(16, 185, 129, 0.2);
+      color: var(--green-accent);
+    }
+
+    .stat-trend.down {
+      background: rgba(239, 68, 68, 0.2);
+      color: var(--red-accent);
+    }
+
+    .stat-value {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 36px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .stat-label {
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    /* Content Section */
+    .content-section {
+      padding: 32px;
+      border-radius: var(--radius-lg);
+      background: var(--gradient-card);
+      border: 2px solid var(--border-color);
+      margin-bottom: 32px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 24px;
+    }
+
+    .section-title {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 22px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .section-title-icon {
+      font-size: 28px;
+    }
+
+    /* Table */
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .data-table thead {
+      background: rgba(124, 58, 237, 0.1);
+    }
+
+    .data-table th {
+      padding: 16px;
+      text-align: left;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      border-bottom: 2px solid var(--border-color);
+    }
+
+    .data-table td {
+      padding: 16px;
+      font-size: 14px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .data-table tr:hover {
+      background: rgba(124, 58, 237, 0.05);
+    }
+
+    .product-cell {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .product-img {
+      width: 48px;
+      height: 48px;
+      border-radius: var(--radius-sm);
+      background: linear-gradient(135deg, #2D1B4E, #1F1035);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+    }
+
+    .product-name {
+      font-weight: 500;
+    }
+
+    .product-sku {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .status-badge {
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .status-active {
+      background: rgba(16, 185, 129, 0.2);
+      color: var(--green-accent);
+    }
+
+    .status-inactive {
+      background: rgba(139, 123, 168, 0.2);
+      color: var(--text-muted);
+    }
+
+    .status-low {
+      background: rgba(245, 158, 11, 0.2);
+      color: var(--orange-accent);
+    }
+
+    .action-btns {
+      display: flex;
+      gap: 8px;
+    }
+
+    .action-btn {
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      border: none;
+      background: rgba(124, 58, 237, 0.15);
+      color: var(--purple-light);
+    }
+
+    .action-btn:hover {
+      background: rgba(124, 58, 237, 0.3);
+    }
+
+    .action-btn-danger {
+      background: rgba(239, 68, 68, 0.15);
+      color: var(--red-accent);
+    }
+
+    .action-btn-danger:hover {
+      background: rgba(239, 68, 68, 0.3);
+    }
+
+    /* Recent Orders */
+    .order-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .order-item {
+      padding: 20px;
+      border-radius: var(--radius-md);
+      background: rgba(45, 27, 78, 0.5);
+      border: 2px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: all 0.3s ease;
+    }
+
+    .order-item:hover {
+      border-color: rgba(124, 58, 237, 0.4);
+    }
+
+    .order-info {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .order-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: rgba(124, 58, 237, 0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+    }
+
+    .order-details {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .order-id {
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .order-meta {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .order-amount {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--yellow-accent);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 40px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      padding: 14px 28px;
+      border-radius: 50px;
+      background: var(--bg-card);
+      border: 2px solid var(--purple-main);
+      color: var(--text-primary);
+      font-family: 'Fredoka', sans-serif;
+      font-size: 15px;
+      font-weight: 500;
+      box-shadow: var(--shadow-glow);
+      z-index: 9999;
+      opacity: 0;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .sidebar {
+        width: 240px;
+      }
+      .main-content {
+        margin-left: 240px;
+        padding: 24px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .sidebar {
+        transform: translateX(-100%);
+        transition: transform 0.3s ease;
+      }
+      .sidebar.open {
+        transform: translateX(0);
+      }
+      .main-content {
+        margin-left: 0;
+      }
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+      .data-table {
+        font-size: 12px;
+      }
+      .data-table th,
+      .data-table td {
+        padding: 12px 8px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="admin-layout">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-brand">
+          <span class="sidebar-logo">👾</span>
+          <div>
+            <div class="sidebar-title">邪恶小伍</div>
+            <div class="sidebar-subtitle">后台管理系统</div>
+          </div>
+        </div>
+      </div>
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-item">
+          <div class="sidebar-nav-link active" onclick="switchTab('dashboard')">
+            <span class="sidebar-nav-icon">📊</span>
+            <span>数据概览</span>
+          </div>
+        </li>
+        <li class="sidebar-nav-item">
+          <div class="sidebar-nav-link" onclick="switchTab('products')">
+            <span class="sidebar-nav-icon">🎁</span>
+            <span>商品管理</span>
+          </div>
+        </li>
+        <li class="sidebar-nav-item">
+          <div class="sidebar-nav-link" onclick="switchTab('orders')">
+            <span class="sidebar-nav-icon">📦</span>
+            <span>订单管理</span>
+          </div>
+        </li>
+        <li class="sidebar-nav-item">
+          <div class="sidebar-nav-link" onclick="switchTab('users')">
+            <span class="sidebar-nav-icon">👥</span>
+            <span>用户管理</span>
+          </div>
+        </li>
+        <li class="sidebar-nav-item">
+          <div class="sidebar-nav-link" onclick="switchTab('analytics')">
+            <span class="sidebar-nav-icon">📈</span>
+            <span>数据分析</span>
+          </div>
+        </li>
+        <li class="sidebar-nav-item">
+          <div class="sidebar-nav-link" onclick="switchTab('settings')">
+            <span class="sidebar-nav-icon">⚙️</span>
+            <span>系统设置</span>
+          </div>
+        </li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Header -->
+      <div class="admin-header">
+        <div class="page-title">
+          <span class="page-title-icon">📊</span>
+          <span>数据概览</span>
+        </div>
+        <div class="header-actions">
+          <button class="btn btn-secondary" onclick="showToast('🔄 数据已刷新')">刷新数据</button>
+          <button class="btn btn-primary" onclick="showToast('📊 导出功能开发中')">导出报表</button>
+        </div>
+      </div>
+
+      <!-- Stats Grid -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-header">
+            <div class="stat-icon">💰</div>
+            <div class="stat-trend up">↑ 12.5%</div>
+          </div>
+          <div class="stat-value">¥128,560</div>
+          <div class="stat-label">本月销售额</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-header">
+            <div class="stat-icon">📦</div>
+            <div class="stat-trend up">↑ 8.3%</div>
+          </div>
+          <div class="stat-value">342</div>
+          <div class="stat-label">本月订单数</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-header">
+            <div class="stat-icon">👥</div>
+            <div class="stat-trend up">↑ 15.2%</div>
+          </div>
+          <div class="stat-value">1,286</div>
+          <div class="stat-label">注册用户数</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-header">
+            <div class="stat-icon">🎁</div>
+            <div class="stat-trend down">↓ 3.1%</div>
+          </div>
+          <div class="stat-value">86</div>
+          <div class="stat-label">在售商品数</div>
+        </div>
+      </div>
+
+      <!-- Recent Orders -->
+      <div class="content-section">
+        <div class="section-header">
+          <div class="section-title">
+            <span class="section-title-icon">📦</span>
+            <span>最近订单</span>
+          </div>
+          <button class="btn btn-secondary" onclick="showToast('📦 查看全部订单')">查看全部</button>
+        </div>
+        <div class="order-list">
+          <div class="order-item">
+            <div class="order-info">
+              <div class="order-icon">📦</div>
+              <div class="order-details">
+                <div class="order-id">XW20260708001</div>
+                <div class="order-meta">张泽灵 · 暗黑骑士 x1 · 10分钟前</div>
+              </div>
+            </div>
+            <div class="order-amount">¥299</div>
+          </div>
+
+          <div class="order-item">
+            <div class="order-info">
+              <div class="order-icon">📦</div>
+              <div class="order-details">
+                <div class="order-id">XW20260707002</div>
+                <div class="order-meta">李小明 · 南瓜怪客 x2 · 2小时前</div>
+              </div>
+            </div>
+            <div class="order-amount">¥798</div>
+          </div>
+
+          <div class="order-item">
+            <div class="order-info">
+              <div class="order-icon">📦</div>
+              <div class="order-details">
+                <div class="order-id">XW20260707003</div>
+                <div class="order-meta">王芳 · 盲盒 x3 · 5小时前</div>
+              </div>
+            </div>
+            <div class="order-amount">¥207</div>
+          </div>
+
+          <div class="order-item">
+            <div class="order-info">
+              <div class="order-icon">📦</div>
+              <div class="order-details">
+                <div class="order-id">XW20260706004</div>
+                <div class="order-meta">赵强 · 赤鬼将军 x1 · 昨天</div>
+              </div>
+            </div>
+            <div class="order-amount">¥599</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Products Table -->
+      <div class="content-section">
+        <div class="section-header">
+          <div class="section-title">
+            <span class="section-title-icon">🎁</span>
+            <span>商品管理</span>
+          </div>
+          <button class="btn btn-primary" onclick="showToast('➕ 添加商品功能开发中')">+ 添加商品</button>
+        </div>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>商品</th>
+              <th>价格</th>
+              <th>库存</th>
+              <th>销量</th>
+              <th>状态</th>
+              <th>操作</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                <div class="product-cell">
+                  <div class="product-img">👾</div>
+                  <div>
+                    <div class="product-name">暗黑骑士</div>
+                    <div class="product-sku">SKU: XW001</div>
+                  </div>
+                </div>
+              </td>
+              <td>¥299</td>
+              <td>156</td>
+              <td>89</td>
+              <td><span class="status-badge status-active">在售</span></td>
+              <td>
+                <div class="action-btns">
+                  <button class="action-btn" onclick="showToast('✏️ 编辑功能开发中')">编辑</button>
+                  <button class="action-btn action-btn-danger" onclick="showToast('🗑️ 删除功能开发中')">删除</button>
+                </div>
+              </td>
+            </tr>
+
+            <tr>
+              <td>
+                <div class="product-cell">
+                  <div class="product-img">🎃</div>
+                  <div>
+                    <div class="product-name">南瓜怪客</div>
+                    <div class="product-sku">SKU: XW002</div>
+                  </div>
+                </div>
+              </td>
+              <td>¥399</td>
+              <td>8</td>
+              <td>124</td>
+              <td><span class="status-badge status-low">库存紧张</span></td>
+              <td>
+                <div class="action-btns">
+                  <button class="action-btn" onclick="showToast('✏️ 编辑功能开发中')">编辑</button>
+                  <button class="action-btn action-btn-danger" onclick="showToast('🗑️ 删除功能开发中')">删除</button>
+                </div>
+              </td>
+            </tr>
+
+            <tr>
+              <td>
+                <div class="product-cell">
+                  <div class="product-img">👹</div>
+                  <div>
+                    <div class="product-name">赤鬼将军</div>
+                    <div class="product-sku">SKU: XW003</div>
+                  </div>
+                </div>
+              </td>
+              <td>¥599</td>
+              <td>42</td>
+              <td>67</td>
+              <td><span class="status-badge status-active">在售</span></td>
+              <td>
+                <div class="action-btns">
+                  <button class="action-btn" onclick="showToast('✏️ 编辑功能开发中')">编辑</button>
+                  <button class="action-btn action-btn-danger" onclick="showToast('🗑️ 删除功能开发中')">删除</button>
+                </div>
+              </td>
+            </tr>
+
+            <tr>
+              <td>
+                <div class="product-cell">
+                  <div class="product-img">👻</div>
+                  <div>
+                    <div class="product-name">幽灵刺客</div>
+                    <div class="product-sku">SKU: XW004</div>
+                  </div>
+                </div>
+              </td>
+              <td>¥259</td>
+              <td>0</td>
+              <td>203</td>
+              <td><span class="status-badge status-inactive">已售罄</span></td>
+              <td>
+                <div class="action-btns">
+                  <button class="action-btn" onclick="showToast('✏️ 编辑功能开发中')">编辑</button>
+                  <button class="action-btn action-btn-danger" onclick="showToast('🗑️ 删除功能开发中')">删除</button>
+                </div>
+              </td>
+            </tr>
+
+            <tr>
+              <td>
+                <div class="product-cell">
+                  <div class="product-img">🤖</div>
+                  <div>
+                    <div class="product-name">机械战警</div>
+                    <div class="product-sku">SKU: XW005</div>
+                  </div>
+                </div>
+              </td>
+              <td>¥459</td>
+              <td>78</td>
+              <td>156</td>
+              <td><span class="status-badge status-active">在售</span></td>
+              <td>
+                <div class="action-btns">
+                  <button class="action-btn" onclick="showToast('✏️ 编辑功能开发中')">编辑</button>
+                  <button class="action-btn action-btn-danger" onclick="showToast('🗑️ 删除功能开发中')">删除</button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    function switchTab(tab) {
+      document.querySelectorAll('.sidebar-nav-link').forEach(link => {
+        link.classList.remove('active');
+      });
+      event.target.closest('.sidebar-nav-link').classList.add('active');
+      showToast(`📊 ${tab} 页面开发中`);
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2500);
+    }
+  </script>
+</body>
+</html>
